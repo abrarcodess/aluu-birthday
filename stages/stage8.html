@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Few Words for Aluuuuu 🌹</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8e8df, #ead0c5, #f5e3dc);
+    font-family: Georgia, serif;
+    color: #642f3b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.top {
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #98616b;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #95616a;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.envelope-area {
+    margin: 30px auto;
+    cursor: pointer;
+}
+
+.envelope {
+    width: 190px;
+    height: 125px;
+    background: #a64d60;
+    margin: auto;
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px #78414b44;
+    transition: transform 0.4s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 75px solid #c77983;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    z-index: 3;
+    top: 43px;
+    left: 0;
+    right: 0;
+    font-size: 32px;
+}
+
+.tap {
+    margin-top: 18px;
+    color: #82434f;
+    font-size: 15px;
+}
+
+#poem {
+    display: none;
+    background: #fff8f0;
+    border: 2px solid #d8a5a0;
+    border-radius: 18px;
+    padding: 35px 22px;
+    margin-top: 30px;
+    box-shadow: 0 12px 30px #70434b22;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.rose {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.poem-line {
+    font-size: clamp(17px, 4vw, 21px);
+    line-height: 1.9;
+    opacity: 0;
+    animation: reveal 1s forwards;
+}
+
+.poem-line:nth-of-type(2) { animation-delay: 0.5s; }
+.poem-line:nth-of-type(3) { animation-delay: 1.2s; }
+.poem-line:nth-of-type(4) { animation-delay: 1.9s; }
+.poem-line:nth-of-type(5) { animation-delay: 2.6s; }
+.poem-line:nth-of-type(6) { animation-delay: 3.3s; }
+.poem-line:nth-of-type(7) { animation-delay: 4s; }
+
+@keyframes reveal {
+    to { opacity: 1; }
+}
+
+.divider {
+    color: #c17c83;
+    margin: 20px;
+    font-size: 22px;
+}
+
+.message {
+    margin-top: 20px;
+    font-style: italic;
+    color: #92535f;
+    line-height: 1.8;
+}
+
+.voice-box {
+    margin-top: 28px;
+    padding: 20px 12px;
+    background: #f7e5df;
+    border-radius: 15px;
+}
+
+.voice-box h3 {
+    margin-bottom: 10px;
+}
+
+audio {
+    width: 100%;
+    max-width: 330px;
+    margin-top: 12px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    background: #98495b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #713343;
+    transform: scale(1.04);
+}
+
+#poem .poem-line:nth-of-type(2) { animation-delay: 0.5s; }
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #98616b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">A LITTLE SOMETHING FROM ME 🌹</div>
+
+    <h1>For Aluuuuu 💗</h1>
+
+    <p class="subtitle">Some feelings are better expressed in poetry...</p>
+
+    <div class="envelope-area" onclick="openLetter()" id="envelopeArea">
+        <div class="envelope">
+            <div class="heart">💌</div>
+        </div>
+        <p class="tap">Tap the letter to open it ✨</p>
+    </div>
+
+    <div id="poem">
+
+        <div class="rose">🌹</div>
+
+        <h2>A Few Words for You</h2>
+
+        <div class="divider">❦</div>
+
+        <p class="poem-line">Tere pyaar ka kya hisaab du,</p>
+        <p class="poem-line">Teri mohabbat ko kya khitaab du...</p>
+
+        <br>
+
+        <p class="poem-line">Koi acha sa phool hota toh</p>
+        <p class="poem-line">Tumhen zaroor pesh karte...</p>
+
+        <br>
+
+        <p class="poem-line">Magar jo khud hi gulaab ho,</p>
+        <p class="poem-line">Usey kya gulaab du...</p>
+
+        <div class="divider">❦</div>
+
+        <p class="message">
+            Some people are themselves the beautiful flowers. 🌷<br>
+            This little piece is just for you, Aluuuuu.
+        </p>
+
+        <div class="voice-box">
+            <h3>A Little Message From Me 🎧</h3>
+            <p>Now listen to my voice note hehe 💗</p>
+
+            <audio controls>
+                <source src="../assets/abrar-voice.mp3" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+
+        <div class="buttons">
+            <button onclick="location.href='stage7.html'">
+                ← Previous Stage
+            </button>
+
+            <button onclick="location.href='../index.html'">
+                Back to Home 🏠
+            </button>
+            <button onclick="location.href='stage9.html'">
+    Final Surprise 🕷️
+</button>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with lots of duas and love 💗
+    </div>
+
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("poem").style.display = "block";
+    document.getElementById("envelopeArea").style.display = "none";
+}
+</script>
+
+</body>
+</html>

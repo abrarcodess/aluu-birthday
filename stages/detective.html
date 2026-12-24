@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Jigsaw Puzzle 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 10px;
+    min-height: 100vh;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg,#160d20,#431b3d,#170d25);
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    color: #ff9ed2;
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #f5c5e2;
+    line-height: 1.6;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px;
+}
+
+.stat {
+    background: #ffffff15;
+    border: 1px solid #ff9ed255;
+    border-radius: 12px;
+    padding: 12px 24px;
+    min-width: 110px;
+}
+
+.stat span {
+    display: block;
+    color: #ff9ed2;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: auto;
+    border-radius: 12px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.action {
+    background: #ff85c2;
+    color: #291326;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 20px;
+    margin: 8px 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#message {
+    color: #ffc3e5;
+    line-height: 1.6;
+    margin: 20px 5px;
+}
+
+#preview {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#preview img {
+    width: min(90vw,400px);
+    max-height: 75vh;
+    object-fit: contain;
+    border: 3px solid #ff9ed2;
+    border-radius: 15px;
+}
+
+@media(max-width:380px) {
+    h1 { font-size: 23px; }
+    .stat { padding: 10px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧩 A Little Birthday Mystery 💗</h1>
+
+<p class="subtitle">
+Drag all 25 pieces into their correct positions
+and reveal our special picture!
+</p>
+
+<div class="stats">
+    <div class="stat">
+        MOVES
+        <span id="moves">0</span>
+    </div>
+
+    <div class="stat">
+        TIME
+        <span id="timer">05:00</span>
+    </div>
+</div>
+
+<canvas id="game"></canvas>
+
+<button class="action" onclick="restartGame()">🔀 Restart</button>
+<button class="action" onclick="showPreview()">🖼️ View Photo</button>
+<button class="action" onclick="goHome()">🏠 Home</button>
+
+<p id="message">
+Drag each piece into its correct position. 💕
+</p>
+
+</div>
+
+<div id="preview">
+    <div>
+        <img id="previewImage" alt="Original birthday photo">
+        <br>
+        <button class="action" onclick="closePreview()">Close ✖</button>
+    </div>
+</div>
+
+<script>
+
+// ===================================
+// PHOTO PATH
+// ===================================
+
+const puzzleImage = "../assets/image1.jpeg";
+
+const SIZE = 5;
+const TOTAL = 25;
+const GAME_TIME = 300;
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const image = new Image();
+
+const boardSize = 900;
+const cell = boardSize / SIZE;
+const boardY = 20;
+const trayY = boardSize + 100;
+
+canvas.width = boardSize;
+canvas.height = trayY + boardSize + 20;
+
+let pieces = [];
+let moves = 0;
+let completed = 0;
+let timeLeft = GAME_TIME;
+let timerInterval = null;
+let gameOver = false;
+let dragging = null;
+let pointerDown = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
+
+// ===================================
+// CREATE 25 PIECES
+// ===================================
+
+function createPieces() {
+
+    pieces = [];
+
+    for (let row = 0; row < SIZE; row++) {
+
+        for (let col = 0; col < SIZE; col++) {
+
+            const index = row * SIZE + col;
+
+            const p = {
+                row,
+                col,
+
+                top: row === 0 ? 0 :
+                    -pieces[index - SIZE].bottom,
+
+                left: col === 0 ? 0 :
+                    -pieces[index - 1].right,
+
+                right: col === SIZE - 1 ? 0 :
+                    (Math.random() < 0.5 ? 1 : -1),
+
+                bottom: row === SIZE - 1 ? 0 :
+                    (Math.random() < 0.5 ? 1 : -1),
+
+                x: 0,
+                y: 0,
+                homeX: 0,
+                homeY: 0,
+                placed: false
+            };
+
+            pieces.push(p);
+        }
+    }
+}
+
+// ===================================
+// DRAW JIGSAW SHAPE
+// ===================================
+
+function drawShape(p) {
+
+    const s = cell;
+    const d = s * 0.18;
+    const a = s * 0.35;
+    const b = s * 0.65;
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+
+    // TOP
+    ctx.lineTo(a, 0);
+
+    if (p.top !== 0) {
+        ctx.bezierCurveTo(
+            a, -p.top*d,
+            b, -p.top*d,
+            b, 0
+        );
+    }
+
+    ctx.lineTo(s, 0);
+
+    // RIGHT
+    ctx.lineTo(s, a);
+
+    if (p.right !== 0) {
+        ctx.bezierCurveTo(
+            s+p.right*d, a,
+            s+p.right*d, b,
+            s, b
+        );
+    }
+
+    ctx.lineTo(s, s);
+
+    // BOTTOM
+    ctx.lineTo(b, s);
+
+    if (p.bottom !== 0) {
+        ctx.bezierCurveTo(
+            b, s+p.bottom*d,
+            a, s+p.bottom*d,
+            a, s
+        );
+    }
+
+    ctx.lineTo(0, s);
+
+    // LEFT
+    ctx.lineTo(0, b);
+
+    if (p.left !== 0) {
+        ctx.bezierCurveTo(
+            -p.left*d, b,
+            -p.left*d, a,
+            0, a
+        );
+    }
+
+    ctx.closePath();
+}
+
+// ===================================
+// DRAW ONE PIECE
+// ===================================
+
+function drawPiece(p) {
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+
+    drawShape(p);
+    ctx.clip();
+
+    ctx.drawImage(
+        image,
+        -p.col * cell,
+        -p.row * cell,
+        boardSize,
+        boardSize
+    );
+
+    ctx.restore();
+
+    // WHITE JIGSAW BORDER
+    ctx.save();
+    ctx.translate(p.x, p.y);
+
+    drawShape(p);
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+// ===================================
+// DRAW COMPLETE GAME
+// ===================================
+
+function render() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // PUZZLE BOARD
+    ctx.fillStyle = "#ffffff12";
+    ctx.fillRect(0, boardY, boardSize, boardSize);
+
+    // EMPTY SLOTS
+    for (let row = 0; row < SIZE; row++) {
+
+        for (let col = 0; col < SIZE; col++) {
+
+            ctx.strokeStyle = "#ffb4dc99";
+            ctx.lineWidth = 2;
+
+            ctx.strokeRect(
+                col * cell,
+                boardY + row * cell,
+                cell,
+                cell
+            );
+        }
+    }
+
+    // PIECE TRAY
+    ctx.fillStyle = "#ffffff10";
+    ctx.fillRect(0, trayY, boardSize, boardSize);
+
+    // IMPORTANT FIX:
+    // DRAW PLACED PIECES FIRST
+    pieces.forEach(p => {
+        if (p.placed) {
+            drawPiece(p);
+        }
+    });
+
+    // DRAW REMAINING PIECES
+    pieces.forEach(p => {
+        if (!p.placed && p !== dragging) {
+            drawPiece(p);
+        }
+    });
+
+    // DRAW DRAGGED PIECE LAST
+    if (dragging && !dragging.placed) {
+        drawPiece(dragging);
+    }
+}
+
+// ===================================
+// SHUFFLE PIECES
+// ===================================
+
+function shufflePieces() {
+
+    const shuffled = [...pieces];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [shuffled[i], shuffled[j]] =
+        [shuffled[j], shuffled[i]];
+    }
+
+    shuffled.forEach((p, index) => {
+
+        const row = Math.floor(index / SIZE);
+        const col = index % SIZE;
+
+        p.x = col * cell;
+        p.y = trayY + row * cell;
+
+        p.homeX = p.x;
+        p.homeY = p.y;
+
+        p.placed = false;
+    });
+
+    completed = 0;
+}
+
+// ===================================
+// START GAME
+// ===================================
+
+function restartGame() {
+
+    if (!image.complete || !image.naturalWidth) return;
+
+    clearInterval(timerInterval);
+
+    moves = 0;
+    completed = 0;
+    timeLeft = GAME_TIME;
+    gameOver = false;
+    dragging = null;
+    pointerDown = false;
+
+    document.getElementById("moves").textContent = "0";
+    document.getElementById("timer").textContent = "05:00";
+
+    document.getElementById("message").textContent =
+        "Drag each piece into its correct position. 💗";
+
+    createPieces();
+    shufflePieces();
+    render();
+    startTimer();
+}
+
+// ===================================
+// TIMER
+// ===================================
+
+function startTimer() {
+
+    timerInterval = setInterval(() => {
+
+        if (gameOver) return;
+
+        timeLeft--;
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        document.getElementById("timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (timeLeft <= 0) {
+
+            gameOver = true;
+            clearInterval(timerInterval);
+
+            dragging = null;
+            pointerDown = false;
+
+            render();
+
+            document.getElementById("message").textContent =
+                "Time's up! Restart and try again. 💗";
+        }
+
+    }, 1000);
+}
+
+// ===================================
+// POINTER POSITION
+// ===================================
+
+function getPointerPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (event.clientX - rect.left) *
+            canvas.width / rect.width,
+
+        y: (event.clientY - rect.top) *
+            canvas.height / rect.height
+    };
+}
+
+// ===================================
+// PICK UP PIECE
+// ===================================
+
+canvas.addEventListener("pointerdown", function(event) {
+
+    if (gameOver || !image.complete || !image.naturalWidth) return;
+
+    event.preventDefault();
+
+    const pos = getPointerPosition(event);
+
+    for (let i = pieces.length - 1; i >= 0; i--) {
+
+        const p = pieces[i];
+
+        if (p.placed) continue;
+
+        const margin = cell * 0.2;
+
+        if (
+            pos.x >= p.x - margin &&
+            pos.x <= p.x + cell + margin &&
+            pos.y >= p.y - margin &&
+            pos.y <= p.y + cell + margin
+        ) {
+
+            dragging = p;
+            pointerDown = true;
+
+            dragOffsetX = pos.x - p.x;
+            dragOffsetY = pos.y - p.y;
+
+            canvas.setPointerCapture(event.pointerId);
+
+            pieces.splice(i, 1);
+            pieces.push(p);
+
+            render();
+            break;
+        }
+    }
+});
+
+// ===================================
+// MOVE PIECE
+// ===================================
+
+canvas.addEventListener("pointermove", function(event) {
+
+    if (!pointerDown || !dragging || gameOver) return;
+
+    event.preventDefault();
+
+    const pos = getPointerPosition(event);
+
+    dragging.x = pos.x - dragOffsetX;
+    dragging.y = pos.y - dragOffsetY;
+
+    render();
+});
+
+// ===================================
+// RELEASE PIECE
+// ===================================
+
+function releasePiece() {
+
+    if (!pointerDown || !dragging) return;
+
+    const p = dragging;
+
+    const targetX = p.col * cell;
+    const targetY = boardY + p.row * cell;
+
+    const pieceCenterX = p.x + cell / 2;
+    const pieceCenterY = p.y + cell / 2;
+
+    const targetCenterX = targetX + cell / 2;
+    const targetCenterY = targetY + cell / 2;
+
+    const distance = Math.hypot(
+        pieceCenterX - targetCenterX,
+        pieceCenterY - targetCenterY
+    );
+
+    if (distance < cell * 0.45) {
+
+        p.x = targetX;
+        p.y = targetY;
+        p.placed = true;
+
+        completed++;
+        moves++;
+
+        document.getElementById("moves").textContent = moves;
+
+        document.getElementById("message").textContent =
+            completed + " / 25 pieces completed! 💕";
+
+    } else {
+
+        p.x = p.homeX;
+        p.y = p.homeY;
+    }
+
+    dragging = null;
+    pointerDown = false;
+
+    render();
+
+    if (completed === TOTAL) {
+        winGame();
+    }
+}
+
+canvas.addEventListener("pointerup", releasePiece);
+canvas.addEventListener("pointercancel", releasePiece);
+
+// ===================================
+// WIN
+// ===================================
+
+function winGame() {
+
+    gameOver = true;
+    clearInterval(timerInterval);
+
+    document.getElementById("message").innerHTML =
+        "🎉 YOU DID IT! 🎉<br>" +
+        "You completed our picture!<br>" +
+        "Every piece has its place, just like you have yours in my heart. ❤️";
+
+    setTimeout(() => {
+        alert("Happy Birthday, My Favourite Person! 💗");
+    }, 400);
+}
+
+// ===================================
+// PHOTO PREVIEW
+// ===================================
+
+function showPreview() {
+    document.getElementById("preview").style.display = "flex";
+}
+
+function closePreview() {
+    document.getElementById("preview").style.display = "none";
+}
+
+// ===================================
+// HOME
+// ===================================
+
+function goHome() {
+    window.location.href = "../index.html";
+}
+
+// ===================================
+// LOAD PHOTO
+// ===================================
+
+image.onload = function() {
+
+    document.getElementById("previewImage").src = puzzleImage;
+
+    restartGame();
+};
+
+image.onerror = function() {
+
+    document.getElementById("message").textContent =
+        "Photo not found! Check assets/puzzle.jpg";
+};
+
+image.src = puzzleImage;
+
+</script>
+
+</body>
+</html>
+<button onclick="window.location.href='locker.html'">
+    Open Final Secret 🔐
+</button>

@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aluuuuu's Video Surprise 🎀</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe3ef, #f7b5d3, #fff0f6);
+    font-family: 'Trebuchet MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    background: #fff9fc;
+    padding: 25px;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px #c76c9b55;
+}
+
+h1 {
+    color: #d34f91;
+    font-size: clamp(27px, 5vw, 42px);
+}
+
+p {
+    color: #995276;
+}
+
+button {
+    background: linear-gradient(135deg, #ff91bd, #d94e91);
+    color: white;
+    border: 3px solid white;
+    border-radius: 40px;
+    padding: 15px 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 15px #d34f9155;
+    margin: 12px;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#videoSection {
+    display: none;
+    margin-top: 20px;
+}
+
+video {
+    width: 100%;
+    max-height: 65vh;
+    border: 5px solid white;
+    border-radius: 20px;
+    background: black;
+    box-shadow: 0 5px 20px #d88bb5;
+}
+
+.hidden {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="welcome">
+        <h1>Aluuuuu! 🎀</h1>
+
+        <p>I have something special for youuu!</p>
+
+        <p>Ready for your video surprise? 💗</p>
+
+        <button onclick="playVideo()">
+            Play Your Special Video 🎬
+        </button>
+    </div>
+
+    <div id="videoSection">
+
+        <h1>A Little Video For You 💕</h1>
+
+        <video id="myVideo" controls playsinline>
+            <source src="../assets/surprise-video.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+
+        <p>Hope this makes you smile, Aluuuuu! 🥹💗</p>
+
+        <button onclick="replayVideo()">
+            Watch Again 🔄
+        </button>
+        <button onclick="location.href='stage8.html'">
+    Next Surprise 🎧
+</button>
+    </div>
+
+</div>
+
+<script>
+
+function playVideo() {
+    document.getElementById("welcome").classList.add("hidden");
+
+    document.getElementById("videoSection").style.display = "block";
+
+    const video = document.getElementById("myVideo");
+    video.play();
+}
+
+function replayVideo() {
+    const video = document.getElementById("myVideo");
+    video.currentTime = 0;
+    video.play();
+}
+
+</script>
+
+</body>
+</html>

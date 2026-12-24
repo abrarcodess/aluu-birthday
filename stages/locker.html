@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aluuuuu's Secret Locker 🎀</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ed, #f8b9d5, #fff0f6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #8d3763;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #fff8fc;
+    padding: 30px 22px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 12px 35px #c76c9b55;
+    border: 3px solid white;
+}
+
+h1 {
+    color: #d34f91;
+}
+
+.lock-icon {
+    font-size: 75px;
+    margin: 15px;
+}
+
+input {
+    width: 85%;
+    max-width: 300px;
+    padding: 14px;
+    border: 2px solid #ed9fc4;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+}
+
+button {
+    background: #e978ae;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 13px 22px;
+    margin: 10px 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #cf4f8e;
+    transform: scale(1.04);
+}
+
+.hidden {
+    display: none;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.gift {
+    background: #ffe5f1;
+    padding: 22px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: 0.3s;
+}
+
+.gift:hover {
+    transform: translateY(-5px);
+    background: #ffd3e7;
+}
+
+.gift span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.panel {
+    background: #fff0f7;
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 22px;
+    border: 2px dashed #e88bb8;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px #d88bb5;
+}
+
+.photo-grid img:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.back {
+    margin-top: 25px;
+    background: #bd6b9a;
+}
+
+@media(max-width: 420px) {
+    .photo-grid img {
+        height: 145px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOCKER SCREEN -->
+    <div id="lockScreen">
+        <div class="lock-icon">🔐</div>
+
+        <h1>Aluuuuu's Secret Locker 🎀</h1>
+
+        <p>A little surprise is waiting for you!</p>
+
+        <h3>Hint: A special date only you know 💗</h3>
+
+        <input
+            type="password"
+            id="secretCode"
+            placeholder="Enter your secret code"
+        >
+
+        <br>
+
+        <button onclick="unlockLocker()">Unlock My Locker 💕</button>
+
+        <p id="error" style="color:#d34f91;"></p>
+    </div>
+
+    <!-- UNLOCKED SCREEN -->
+    <div id="unlockedScreen" class="hidden">
+
+        <h1>Yayyyyy Aluuuuu! 💗</h1>
+
+        <p>Your little treasure box is finally open!</p>
+
+        <div class="gifts">
+
+            <div class="gift" onclick="showPanel('notePanel')">
+                <span>💌</span>
+                <b>Secret Note</b>
+            </div>
+
+            <div class="gift" onclick="showPanel('surprisePanel')">
+                <span>🎁</span>
+                <b>Surprise</b>
+            </div>
+
+        </div>
+<button onclick="location.href='stage6.html'">
+    Next Surprise 🎀
+</button>
+        <!-- SECRET NOTE -->
+        <div id="notePanel" class="panel hidden">
+
+            <h2>Dear Aluuuuu 💌</h2>
+
+            <p>
+                Happiest birthdayyyy Aluuuuu! 🎀
+                <br><br>
+                You are such a special person.
+                Thank you for all the memories, laughs,
+                silly moments and happiness.
+                <br><br>
+                I hope your life is always filled with
+                happiness, success and beautiful moments.
+                <br><br>
+               HAPPIEST BIRTHDAY TO MY LOVE 
+Muje kya likhna mlm ny aluuu naaa but pyarr krna my apse sikhya kabhi b ids hone detene jaldi manalete
+Na apke jaisa koi aya life me na apke jaisa koi ayegaa. 
+Aap mere har lowest point me mera sath dete my samjhatee muje akela feel hone detene kabhi b dukh hojaun to apku roba ajataa apke jaisa pyar krne wala shyd hi kisiko milega 
+You are the best thing happened in my life LADDDUUYU BAAA
+my kabhi b apse jhade, gussa, chid chud hona krne atanii cuz 2 min me maan jatuu kya kruuu ek lautiii hai meriii jaanuu ke upr gussa b ataniii 😝😝
+Kabhii b apko my chod ko jatanii just ek line yaad rkhna "MY HU NA"
+THANK YOUU SOO MUCH BEING IN LIFEE ALUUUU BAA
+Kabhii b my aisa likko mlm ny pahili baahar aluuuu zindagi me aisa likhruu sirf ap
+jaanuuuuuuuuu
+Ykw whatt jaanuuu apke bagair mera mann ich ny lgta and my bht sensitive hoga apke baare me lekoo and ye yaad rakho kabhi b apke liye pyarf kam ny hota balkii har waqt badte rehta naa lovieeeeeeeeeeeeeeeeeeeeeeeee
+Uhhhhhhhhhhhhhhhhhhhhhhhhhh sooooo 
+Muchhhh jaanuuuuuuuuuuu
+                <br><br>
+                Lots of love and best wishes! 💗
+            </p>
+
+            <button onclick="closePanels()">Close</button>
+
+        </div>
+
+        <!-- SURPRISE PHOTO GALLERY -->
+        <div id="surprisePanel" class="panel hidden">
+
+            <h2>Our Little Memories 📸</h2>
+
+            <p>A collection of special moments for youuu! 💕</p>
+
+            <div class="photo-grid">
+
+                <img src="../assets/surprise/1.jpg.jpeg" alt="Memory 1">
+                <img src="../assets/surprise/2.jpg.jpeg" alt="Memory 2">
+                <img src="../assets/surprise/3.jpg.jpeg" alt="Memory 3">
+                <img src="../assets/surprise/4.jpg.jpeg" alt="Memory 4">
+                <img src="../assets/surprise/5.jpg.jpeg" alt="Memory 5">
+
+            </div>
+
+            <button onclick="closePanels()">Close</button>
+
+        </div>
+
+    </div>
+
+    <button class="back" onclick="goBack()">🏠 Home</button>
+
+</div>
+
+<script>
+
+// CHANGE THIS TO YOUR CHOSEN PRIVATE CODE
+const SECRET_CODE = "20062007";
+
+function unlockLocker() {
+
+    const enteredCode = document.getElementById("secretCode").value;
+
+    if (enteredCode === SECRET_CODE) {
+
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("unlockedScreen").classList.remove("hidden");
+
+    } else {
+
+        document.getElementById("error").textContent =
+            "Oops! Wrong code. Try again Aluuuuu! 💗";
+
+    }
+}
+
+function showPanel(panelId) {
+
+    closePanels();
+
+    document.getElementById(panelId).classList.remove("hidden");
+
+}
+
+function closePanels() {
+
+    document.getElementById("notePanel").classList.add("hidden");
+    document.getElementById("surprisePanel").classList.add("hidden");
+
+}
+
+function goBack() {
+    window.location.href = "../index.html";
+}
+
+document.getElementById("secretCode").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        unlockLocker();
+    }
+});
+
+</script>
+
+</body>
+</html>

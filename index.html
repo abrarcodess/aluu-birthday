@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happiestt Birthdayy Aluiiii 🎀</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #ffe5ef;
+    color: #c34f83;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 15px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle, #fff8fb, #ffe5ef, #ffd2e4);
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    color: #e65b9b;
+    text-shadow: 2px 3px 10px #f8b6d2;
+    margin-bottom: 12px;
+    animation: appear 1.2s ease;
+}
+
+.subtitle {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* PINTEREST CAT COLLAGE */
+
+.collage {
+    width: min(760px, 96vw);
+    height: 390px;
+    position: relative;
+    margin: 15px auto;
+}
+
+.pic {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 12px #d68cae88);
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.pic.one {
+    width: 33%;
+    left: 1%;
+    top: 9%;
+    transform: rotate(-8deg);
+}
+
+.pic.two {
+    height: 100%;
+    width: 40%;
+    left: 30%;
+    top: 0;
+    animation-delay: .5s;
+}
+
+.pic.three {
+    width: 34%;
+    right: 0;
+    top: 10%;
+    animation-delay: 1s;
+}
+
+.pic.four {
+    height: 72%;
+    width: 27%;
+    right: 5%;
+    bottom: -2%;
+    animation-delay: 1.4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -13px;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DECORATIONS */
+
+.decor {
+    position: absolute;
+    pointer-events: none;
+    animation: float 4s infinite ease-in-out;
+}
+
+.d1 { left: 8%; top: 12%; font-size: 32px; }
+.d2 { right: 9%; top: 18%; font-size: 30px; }
+.d3 { left: 12%; bottom: 12%; font-size: 30px; }
+.d4 { right: 12%; bottom: 13%; font-size: 34px; }
+
+.caption {
+    font-size: 21px;
+    color: #d75b93;
+    margin: 10px;
+}
+
+/* BUTTON */
+
+.btn {
+    border: none;
+    background: linear-gradient(135deg, #ff83b6, #e84c91);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 20px #e99abb;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: rise 6s linear forwards;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* STAGE 2: BIRTHDAY LETTER */
+
+#surprise {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #ffe4ef, #ffc5df, #fff0f6);
+}
+
+.letter {
+    max-width: 500px;
+    width: 100%;
+    padding: 30px;
+    background: #fffafd;
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #e6a2bf;
+    line-height: 1.9;
+    color: #b84c7d;
+    margin: 20px auto;
+}
+
+.letter p {
+    margin-top: 12px;
+}
+
+.cake {
+    font-size: 85px;
+    animation: float 2s infinite;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* STAGE 3: PARTICLE HEART */
+
+#heartStage {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(circle, #250018, #050005 75%);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    overflow: hidden;
+}
+
+#heartStage h1 {
+    color: #ff8acb;
+    text-shadow: 0 0 18px #ff1493;
+}
+
+#heartStage p {
+    color: #ffd2eb;
+    margin: 10px;
+}
+
+#heartCanvas {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: 460px;
+    margin: 15px auto;
+    touch-action: pan-y;
+}
+
+#heartStage h2 {
+    color: #ff9bd2;
+    text-shadow: 0 0 12px #ff1493;
+}
+
+/* MOBILE */
+
+@media(max-width: 520px) {
+    .collage {
+        height: 310px;
+    }
+
+    .pic.one {
+        width: 37%;
+        left: -1%;
+        top: 12%;
+    }
+
+    .pic.two {
+        width: 48%;
+        left: 25%;
+        height: 100%;
+    }
+
+    .pic.three {
+        width: 36%;
+        right: -2%;
+        top: 8%;
+    }
+
+    .pic.four {
+        height: 62%;
+        width: 30%;
+        right: 0;
+        bottom: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAGE 1: BIRTHDAY HOMEPAGE -->
+
+<section class="page" id="home">
+
+    <span class="decor d1">🎀</span>
+    <span class="decor d2">💗</span>
+    <span class="decor d3">✨</span>
+    <span class="decor d4">🌷</span>
+
+    <h1>Happiest Birthdayy, Aluuuiii!! 🎀</h1>
+
+    <p class="subtitle">
+        Heyyy sweetuu! A tiny surprise made just for you... 💗
+    </p>
+
+    <div class="collage">
+
+        <img class="pic one"
+        src="assets/cat1.png"
+        alt="Pookie cat with pink flowers">
+
+        <img class="pic two"
+        src="assets/cat2.png"
+        alt="Birthday Pookie cat">
+
+        <img class="pic four"
+        src="assets/cat4.png"
+        alt="Pookie cat with flowers in a suit">
+
+    </div>
+
+    <p class="caption">
+        A whole lot of loveeee, hugs & kisses! 💗
+    </p>
+
+    <button class="btn" onclick="openSurprise()">
+        Open Your Surprise 💗
+    </button>
+
+    <p class="footer">Made with lots and lots of love ♡</p>
+
+</section>
+
+
+<!-- STAGE 2: BIRTHDAY LETTER -->
+
+<section id="surprise" class="page">
+
+    <h1>Happiest Birthdayy, Aluuuiii!! 💗</h1>
+
+    <div class="cake">🎂</div>
+
+    <h2 style="margin:20px;color:#df5797">
+        Today is all about you!
+    </h2>
+
+    <div class="letter">
+
+        <h2>Dear QALBII!! 🎀</h2>
+
+        <p>
+            Happiest birthday to the cutest, Adorable person ever!! 🥹💗
+        </p>
+
+        <p>
+            I hope apka din acha jaaye aur aapko bohot saari khushiyan milein! 🥰
+            i will always be there for you, no matter what 🌸💖
+        </p>
+
+        <p>
+            Keep smiling, keep shining and stay your
+            adorable self. You deserve the sweetest
+            things in life! 🐱💕
+        </p>
+
+        <h2 style="margin-top:20px">
+            Lots of love! 💗
+        </h2>
+
+    </div>
+
+    <button class="btn" onclick="celebrate()">
+        Send More Love 💌
+    </button>
+
+    <button class="btn" onclick="showHeart()">
+        See My Heart 💗
+    </button>
+
+    <p class="footer">Forever your little Pookie fan 🎀</p>
+
+</section>
+
+
+<!-- STAGE 3: PARTICLE HEART -->
+
+<section id="heartStage">
+
+    <h1>My DILL Belongs To You 💗</h1>
+
+    <p>Every little particle is a reason I lobbbbb uhhhhh
+        <p>
+        even if you touch them, they will always come back to you! 
+    </p>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <h2>فِي الدُّنْيَا وَالْآخِرَةِ</h2>
+
+ <button onclick="window.location.href='stages/detective.html'">
+    Enter The puzzle
+</button>
+
+</section>
+
+
+<script>
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const hearts = ["💗", "💕", "💖", "💘", "🎀", "✨"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 650);
+
+
+// OPEN STAGE 2
+
+function openSurprise() {
+
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("surprise").style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 90);
+    }
+}
+
+
+// CELEBRATION
+
+function celebrate() {
+
+    for (let i = 0; i < 55; i++) {
+        setTimeout(createHeart, i * 45);
+    }
+
+}
+
+
+// OPEN STAGE 3
+
+let heartAnimationStarted = false;
+
+function showHeart() {
+
+    document.getElementById("surprise").style.display = "none";
+
+    const stage = document.getElementById("heartStage");
+    stage.style.display = "block";
+
+    window.scrollTo(0, 0);
+
+    if (!heartAnimationStarted) {
+        heartAnimationStarted = true;
+        startParticleHeart();
+    }
+}
+
+
+// BACK TO STAGE 2
+
+function backToBirthday() {
+
+    document.getElementById("heartStage").style.display = "none";
+
+    document.getElementById("surprise").style.display = "flex";
+
+    window.scrollTo(0, 0);
+}
+
+
+// PARTICLE HEART ANIMATION
+
+function startParticleHeart() {
+
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let mouse = { x: -1000, y: -1000 };
+
+    function resize() {
+
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createParticles();
+    }
+
+    function createParticles() {
+
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+
+        particles = [];
+
+        const scale = Math.min(w / 36, h / 34, 13);
+
+        for (let i = 0; i < 1800; i++) {
+
+            const t = Math.random() * Math.PI * 2;
+
+            const x = 16 * Math.pow(Math.sin(t), 3);
+
+            const y = -(13 * Math.cos(t)
+                - 5 * Math.cos(2 * t)
+                - 2 * Math.cos(3 * t)
+                - Math.cos(4 * t));
+
+            particles.push({
+
+                x: Math.random() * w,
+                y: Math.random() * h,
+
+                targetX: w / 2 + x * scale,
+                targetY: h / 2 + y * scale,
+
+                size: Math.random() * 1.8 + 0.5,
+                speed: Math.random() * 0.035 + 0.015,
+                phase: Math.random() * 6.28
+
+            });
+        }
+    }
+
+
+    // MOUSE INTERACTION
+
+    canvas.addEventListener("mousemove", e => {
+
+        const rect = canvas.getBoundingClientRect();
+
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+
+        mouse.x = -1000;
+        mouse.y = -1000;
+
+    });
+
+
+    // TOUCH INTERACTION
+
+    canvas.addEventListener("touchmove", e => {
+
+        const rect = canvas.getBoundingClientRect();
+
+        mouse.x = e.touches[0].clientX - rect.left;
+        mouse.y = e.touches[0].clientY - rect.top;
+
+    }, { passive: true });
+
+
+    // ANIMATION LOOP
+
+    function animate(time) {
+
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // HEARTBEAT EFFECT
+
+        const pulse = 1 + Math.sin(time * 0.003) * 0.035;
+
+        particles.forEach(p => {
+
+            const tx = w / 2 + (p.targetX - w / 2) * pulse;
+            const ty = h / 2 + (p.targetY - h / 2) * pulse;
+
+            p.x += (tx - p.x) * p.speed;
+            p.y += (ty - p.y) * p.speed;
+
+
+            // MOUSE EFFECT
+
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 65 && distance > 0) {
+
+                p.x += dx / distance * 2;
+                p.y += dy / distance * 2;
+
+            }
+
+
+            // SPARKLING PARTICLES
+
+            const sparkle =
+                0.5 + Math.sin(time * 0.004 + p.phase) * 0.5;
+
+            ctx.beginPath();
+
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+            ctx.fillStyle =
+                `rgba(255, ${100 + sparkle * 100}, 220, ${0.5 + sparkle * 0.5})`;
+
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = "#ff1493";
+
+            ctx.fill();
+
+        });
+
+        ctx.shadowBlur = 0;
+
+        requestAnimationFrame(animate);
+    }
+
+
+    resize();
+
+    window.addEventListener("resize", resize);
+
+    requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
